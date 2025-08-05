@@ -38,12 +38,14 @@ class Program
 
     static async Task CopyFileToFolder(DriveService service, string fileId, string destinationFolderId)
     {
-        var copyRequest = new Google.Apis.Drive.v3.Data.File()
+        var copyRequest = new Google.Apis.Drive.v3.Data.File
         {
             Parents = new List<string> { destinationFolderId }
         };
 
         var request = service.Files.Copy(copyRequest, fileId);
+        request.SupportsAllDrives = true;
+        request.SupportsTeamDrives = true;
         var copiedFile = await request.ExecuteAsync();
 
         Console.WriteLine($"File copied with new ID: {copiedFile.Id}");
